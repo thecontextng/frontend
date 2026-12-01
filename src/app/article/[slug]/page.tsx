@@ -11,13 +11,28 @@ export async function generateMetadata({
   const article = await getArticleBySlug(slug);
   if (!article) return {};
 
+  const images = [
+    article.featuredImageUrl
+      ? { url: article.featuredImageUrl, alt: article.title }
+      : { url: "/logo.png", alt: "thecontext" },
+  ];
+
   return {
     title: article.title,
     description: article.excerpt,
     openGraph: {
+      type: "article",
+      siteName: "thecontext",
+      url: `/article/${encodeURIComponent(article.slug)}`,
       title: article.title,
       description: article.excerpt,
-      images: [article.featuredImageUrl],
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.excerpt,
+      images,
     },
   };
 }
