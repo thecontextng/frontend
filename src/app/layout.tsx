@@ -23,13 +23,27 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
+const siteDescription =
+  "Reporting and documentary work on the technology, environment, and people shaping what comes next.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://app.thecontext.ng"),
   title: {
     default: "thecontext",
     template: "%s | thecontext",
   },
-  description:
-    "Reporting and documentary work on the technology, environment, and people shaping what comes next.",
+  description: siteDescription,
+  openGraph: {
+    type: "website",
+    siteName: "thecontext",
+    title: "thecontext",
+    description: siteDescription,
+    images: [{ url: "/logo.png", alt: "thecontext" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [{ url: "/logo.png", alt: "thecontext" }],
+  },
   icons: {
     icon: "/logo-mark.png",
   },
