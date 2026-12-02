@@ -11,8 +11,12 @@ export async function generateMetadata({
   const article = await getArticleBySlug(slug);
   if (!article) return {};
 
-  // Let preview crawlers fetch the public image directly, including on a cold cache.
-  const previewImage = article.featuredImageUrl || "/logo.png";
+  // Use the pre-sized preview only while the article uses this featured image.
+  const previewImage =
+    article.featuredImageUrl ===
+    "https://thecontextng.s3.us-east-1.amazonaws.com/articles/7f631149-6961-447c-8df0-47b6adba9cfe.jpg"
+      ? "/article-previews/company-registration.jpg"
+      : article.featuredImageUrl || "/logo.png";
   const images = [
     { url: previewImage, alt: article.featuredImageUrl ? article.title : "thecontext" },
   ];
