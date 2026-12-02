@@ -11,14 +11,8 @@ export async function generateMetadata({
   const article = await getArticleBySlug(slug);
   if (!article) return {};
 
-  // Keep link previews small by using the same optimizer as the article image.
-  const previewImage = article.featuredImageUrl
-    ? `/_next/image?${new URLSearchParams({
-        url: article.featuredImageUrl,
-        w: "640",
-        q: "75",
-      })}`
-    : "/logo.png";
+  // Let preview crawlers fetch the public image directly, including on a cold cache.
+  const previewImage = article.featuredImageUrl || "/logo.png";
   const images = [
     { url: previewImage, alt: article.featuredImageUrl ? article.title : "thecontext" },
   ];
