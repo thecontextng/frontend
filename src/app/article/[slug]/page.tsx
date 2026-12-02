@@ -14,7 +14,7 @@ export async function generateMetadata({
   // Use the pre-sized preview only while the article uses this featured image.
   const previewImage =
     article.featuredImageUrl ===
-    "https://thecontextng.s3.us-east-1.amazonaws.com/articles/7f631149-6961-447c-8df0-47b6adba9cfe.jpg"
+    "https://thecontextng.s3.us-east-1.amazonaws.com/articles/f75cdc50-e12f-45ec-9ca0-87020e74adaf.webp"
       ? "/article-previews/company-registration.jpg"
       : article.featuredImageUrl || "/logo.png";
   const images = [
