@@ -11,12 +11,7 @@ export async function generateMetadata({
   const article = await getArticleBySlug(slug);
   if (!article) return {};
 
-  // Use the pre-sized preview only while the article uses this featured image.
-  const previewImage =
-    article.featuredImageUrl ===
-    "https://thecontextng.s3.us-east-1.amazonaws.com/articles/f75cdc50-e12f-45ec-9ca0-87020e74adaf.webp"
-      ? "/article-previews/company-registration.jpg"
-      : article.featuredImageUrl || "/logo.png";
+  const previewImage = article.featuredImageUrl || "/logo.png";
   const images = [
     { url: previewImage, alt: article.featuredImageUrl ? article.title : "thecontext" },
   ];
