@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ArticleAnalytics } from "@/components/article-analytics";
 import { ArticleCard } from "@/components/article-card";
 import { ArticleReader } from "@/components/article-reader";
 import { getArticleBySlug, getArticlesByCategory, getCategory } from "@/lib/api";
@@ -52,6 +53,12 @@ export default async function ArticlePage({ params }: PageProps<"/article/[slug]
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-10">
+      <ArticleAnalytics
+        slug={article.slug}
+        category={article.categorySlug}
+        author={article.authorName}
+        publishedAt={article.publishedAt}
+      />
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_320px]">
         <ArticleReader article={article} />
 

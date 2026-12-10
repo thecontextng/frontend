@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <StaticPage title="Privacy Policy" description="Last updated: September 2026">
+    <StaticPage title="Privacy Policy" description="Last updated: December 2026">
       <p>
         This Privacy Policy explains how thecontext, published by Context Media Nigeria (&ldquo;
         thecontext,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo;), collects, uses, and protects
@@ -37,24 +37,37 @@ export default function PrivacyPage() {
           automatically logs IP address, browser type, and pages requested, for security and
           reliability purposes.
         </li>
+        <li>
+          <strong>Readership analytics (only with your consent):</strong> if you accept analytics
+          cookies, we use Google Analytics 4 to measure how our stories are read — which pages
+          you view, how long you stay, how far you scroll, the site that referred you, your
+          approximate location (city or country), and your device and browser type. Google
+          Analytics does not log or store your full IP address. We have turned off Google
+          Signals and advertising features, and we do not use this data to identify you.
+        </li>
       </ul>
       <p>
-        We do not run advertising trackers or analytics scripts on this site, and we do not sell
-        or rent your personal information to anyone.
+        We do not run advertising trackers on this site, and we do not sell or rent your
+        personal information to anyone.
       </p>
 
       <h2>How we use your information</h2>
       <p>
         We use the information above to operate the site, send newsletter updates you&apos;ve
-        opted into, respond to messages you send us, and keep the site secure and reliable.
+        opted into, respond to messages you send us, keep the site secure and reliable, and
+        (with your consent) understand which stories people read so we can improve our
+        journalism.
       </p>
 
       <h2>Cookies and local storage</h2>
       <p>
-        thecontext itself does not use cookies for advertising or analytics. We use your
-        browser&apos;s local storage (not cookies) to remember your light/dark theme preference
-        and to keep admin staff signed in — this data stays on your device and is never sent to
-        third parties.
+        thecontext does not use cookies for advertising. If you accept analytics cookies, Google
+        Analytics sets cookies to count visits and tell new readers from returning ones; if you
+        decline, no analytics cookies are set and Google Analytics is not loaded. We also use
+        your browser&apos;s local storage (not cookies) to remember your light/dark theme
+        preference, your cookie choice, and to keep admin staff signed in — this data stays on
+        your device. You can change your choice at any time on our{" "}
+        <a href="/cookies">Cookie Policy</a> page.
       </p>
       <p>
         Some articles embed videos from YouTube. When a YouTube player is loaded or played,
@@ -66,14 +79,21 @@ export default function PrivacyPage() {
       <p>
         We do not sell your personal information. We may share information with service
         providers who help us operate the Service (for example, our hosting and database
-        providers), or when required by law.
+        providers, and Google, which provides Google Analytics if you consent to it), or when
+        required by law. Google may process analytics data outside Nigeria under its own data
+        protection safeguards; see{" "}
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">
+          Google&apos;s Privacy Policy
+        </a>
+        .
       </p>
 
       <h2>Your rights</h2>
       <p>
         Under the NDPA, you have the right to know what personal data we hold about you, to
         request a copy of it, to have it corrected, to have it deleted, and to withdraw consent
-        (for example, unsubscribing from our newsletter at any time). To exercise any of these
+        (for example, unsubscribing from our newsletter, or turning off analytics cookies on our
+        Cookie Policy page, at any time). To exercise any of these
         rights, contact us through our <a href="/contact">Contact</a> page. If you believe we
         have not handled your data properly, you may also lodge a complaint with the Nigeria
         Data Protection Commission (NDPC).

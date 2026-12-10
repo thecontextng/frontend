@@ -1,55 +1,64 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
+import {
+  GA_ID,
+  ensureAnalytics,
+  readConsent,
+  setConsent,
+  subscribeConsent,
+  type Consent,
+} from "@/lib/analytics";
 
-const STORAGE_KEY = "cookie_notice_dismissed";
+const serverConsent = (): Consent | null => "denied";
 
-const subscribeNoop = () => () => {};
-const serverDismissed = () => true;
-
-function readDismissed() {
-  try {
-    return Boolean(window.localStorage.getItem(STORAGE_KEY));
-  } catch {
-    // localStorage unavailable — skip the notice rather than block the page.
-    return true;
-  }
-}
-
+/**
+ * Asks for consent to Google Analytics and loads it once accepted.
+ * Without a measurement ID configured, nothing is shown or loaded.
+ */
 export function CookieNotice() {
-  const storedDismissed = useSyncExternalStore(subscribeNoop, readDismissed, serverDismissed);
-  const [dismissedNow, setDismissedNow] = useState(false);
-  const visible = !storedDismissed && !dismissedNow;
+  const consent = useSyncExternalStore(subscribeConsent, readConsent, serverConsent);
+  const pathname = usePathname();
+  const isAdmin = pathname.startsWith("/admin");
 
-  function dismiss() {
-    setDismissedNow(true);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, "1");
-    } catch {
-      // Ignore — worst case the notice reappears next visit.
-    }
-  }
+  useEffect(() => {
+    if (consent === "granted" && !isAdmin) ensureAnalytics();
+  }, [consent, isAdmin]);
 
-  if (!visible) return null;
+  if (!GA_ID || consent !== null || isAdmin) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-card px-6 py-4 text-sm text-foreground">
+    <div
+      role="region"
+      aria-label="Cookie consent"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-card px-6 py-4 text-sm text-foreground"
+    >
       <div className="mx-auto flex max-w-6xl flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-muted">
-          We don&apos;t use tracking or advertising cookies. Some articles embed YouTube videos,
-          which may set their own cookies once played. See our{" "}
+          With your permission, we use Google Analytics cookies to count how many people read
+          our stories. We don&apos;t use advertising cookies. See our{" "}
           <a href="/cookies" className="text-accent hover:underline">
             Cookie Policy
           </a>
           .
         </p>
-        <button
-          type="button"
-          onClick={dismiss}
-          className="shrink-0 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90"
-        >
-          Got it
-        </button>
+        <div className="flex shrink-0 gap-2">
+          <button
+            type="button"
+            onClick={() => setConsent("denied")}
+            className="rounded-md border border-border px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-foreground/5"
+          >
+            Decline
+          </button>
+          <button
+            type="button"
+            onClick={() => setConsent("granted")}
+            className="rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90"
+          >
+            Accept
+          </button>
+        </div>
       </div>
     </div>
   );
